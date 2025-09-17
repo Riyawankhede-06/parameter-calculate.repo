@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title> Rectangle Perimeter Calculator </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1e7e34;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Rectangle Perimeter Calculator</h2>
+    <input type="number" id="length" placeholder="Enter length"><br>
+    <input type="number" id="breadth" placeholder="Enter breadth"><br>
+    <button onclick="calculatePerimeter()">Calculate Perimeter</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculatePerimeter() {
+      let length = document.getElementById("length").value;
+      let breadth = document.getElementById("breadth").value;
+
+      if (length && breadth) {
+        let perimeter = 2 * (parseFloat(length) + parseFloat(breadth));
+        document.getElementById("result").innerText = "Perimeter: " + perimeter;
+      } else {
+        document.getElementById("result").innerText = "⚠️ Please enter both values!";
+      }
+    }
+  </script>
+</body>
+</html>
